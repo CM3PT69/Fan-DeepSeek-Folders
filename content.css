@@ -1,0 +1,449 @@
+/* Nexus Folders — независимая система цветов */
+:root {
+    --nxf-bg-primary: #1a1a1a;
+    --nxf-bg-folders: #1e1e1e;
+    --nxf-bg-header: #1b1b1b;
+    --nxf-bg-hover: #2a2a2a;
+    --nxf-bg-active: #333333;
+    --nxf-bg-modal: #2c2c2e;
+    --nxf-bg-input: #1b1b1b;
+
+    --nxf-text-primary: #cccccc;
+    --nxf-text-secondary: #999999;
+    --nxf-text-inverted: #ffffff;
+
+    --nxf-accent: #4a9eff;
+    --nxf-accent-hover: #3a7ecc;
+
+    --nxf-border: rgba(255, 255, 255, 0.12);
+    --nxf-border-light: rgba(255, 255, 255, 0.08);
+
+    --nxf-icon-hover: rgba(255, 255, 255, 0.08);
+
+    --nxf-radius: 8px;
+    --nxf-radius-modal: 16px;
+    --nxf-radius-input: 28px;
+
+    --nxf-indent: 20px;
+    --nxf-font-size: 13px;
+}
+
+#nxf-folders-container {
+    background: transparent;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    --folder-indent: var(--nxf-indent);
+}
+
+/* Заголовок Folders */
+.nxf-root-header {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 8px 12px;
+    font-weight: 600;
+    color: var(--nxf-text-primary);
+    background: var(--nxf-bg-header);
+    border-radius: var(--nxf-radius);
+    margin: 0 4px 8px;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.15s;
+}
+
+.nxf-root-header:hover {
+    background: var(--nxf-bg-hover);
+}
+
+.nxf-header-title {
+    flex: 1;
+}
+
+.nxf-header-chevron {
+    width: 14px;
+    height: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    line-height: 1;
+    transition: transform 0.2s;
+    flex-shrink: 0;
+}
+
+.nxf-root-header.collapsed .nxf-header-chevron {
+    transform: rotate(-90deg);
+}
+
+/* Кнопки */
+.nxf-btn-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: transparent;
+    border: none;
+    color: var(--nxf-text-secondary);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s, color 0.15s;
+    flex-shrink: 0;
+    font-size: 14px;
+}
+
+.nxf-btn-icon:hover {
+    background: var(--nxf-icon-hover);
+    color: var(--nxf-text-primary);
+}
+
+/* Папка */
+.nxf-folder {
+    margin-bottom: 2px;
+}
+
+.nxf-folder-title {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 12px;
+    border-radius: var(--nxf-radius);
+    margin: 0 4px;
+    cursor: pointer;
+    transition: background 0.15s;
+    position: relative;
+    overflow: visible;
+}
+
+.nxf-folder-title:hover {
+    background: var(--nxf-bg-hover);
+}
+
+.nxf-folder-name {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    min-width: 0;
+}
+
+.nxf-folder-chevron {
+    width: 14px;
+    height: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    line-height: 1;
+    transition: transform 0.2s;
+}
+
+.nxf-folder.collapsed .nxf-folder-chevron {
+    transform: rotate(-90deg);
+}
+
+.nxf-folder.collapsed .nxf-folder-content {
+    display: none;
+}
+
+.nxf-folder-content {
+    margin-left: var(--folder-indent);
+    border-left: 1px solid var(--nxf-border-light);
+    padding-left: 8px;
+}
+
+/* Кнопки действий (карандаш, +, ⋯) с градиентом */
+.nxf-folder-actions {
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 0 4px 0 27px;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.15s ease;
+    z-index: 3;
+    background: linear-gradient(to right,
+            transparent 0px,
+            transparent 8px,
+            var(--nxf-bg-hover) 27px,
+            var(--nxf-bg-hover) 100%);
+    border-radius: 0 8px 8px 0;
+}
+
+.nxf-folder-title:hover .nxf-folder-actions {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.nxf-folder-actions .nxf-btn-icon {
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+    opacity: 1;
+}
+
+/* Чат */
+.nxf-chat-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border-radius: var(--nxf-radius);
+    margin: 0 4px;
+    cursor: pointer;
+    transition: background 0.15s;
+    text-decoration: none;
+    color: var(--nxf-text-primary);
+    position: relative;
+}
+
+.nxf-chat-item:hover {
+    background: var(--nxf-bg-hover);
+}
+
+.nxf-chat-item.active {
+    background: var(--nxf-bg-active);
+}
+
+.nxf-chat-name {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.nxf-chat-item .nxf-btn-more {
+    position: absolute;
+    right: 4px;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 0;
+    transition: opacity 0.15s;
+}
+
+.nxf-chat-item:hover .nxf-btn-more {
+    opacity: 1;
+}
+
+/* Контекстное меню */
+.nxf-context-menu {
+    background: var(--nxf-bg-modal);
+    border-radius: var(--nxf-radius);
+    box-shadow: 0 0 1px rgba(0, 0, 0, 0.2), 0 12px 32px rgba(0, 0, 0, 0.08);
+    padding: 4px;
+    z-index: 10000;
+    min-width: 160px;
+    position: fixed;
+}
+
+.nxf-context-item {
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    color: var(--nxf-text-primary);
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.nxf-context-item:hover {
+    background: var(--nxf-icon-hover);
+}
+
+/* Палитра выбора папки */
+.nxf-folder-picker {
+    background: var(--nxf-bg-modal);
+    border-radius: var(--nxf-radius-modal);
+    padding: 16px;
+    box-shadow: 0 0 1px rgba(0, 0, 0, 0.2), 0 12px 32px rgba(0, 0, 0, 0.08);
+    z-index: 10000;
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    max-width: 320px;
+    min-width: 200px;
+}
+
+.nxf-picker-title {
+    color: var(--nxf-text-primary);
+    font-weight: 500;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.nxf-picker-list {
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.nxf-picker-item {
+    padding: 6px 8px;
+    cursor: pointer;
+    border-radius: 6px;
+    color: var(--nxf-text-primary);
+    font-size: 13px;
+}
+
+.nxf-picker-item:hover {
+    background: var(--nxf-icon-hover);
+}
+
+/* Модальное окно */
+.nxf-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 9998;
+}
+
+.nxf-modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 9999;
+    width: 320px;
+    padding: 20px;
+    background: var(--nxf-bg-modal);
+    border-radius: var(--nxf-radius-modal);
+    box-shadow: 0 0 1px rgba(0, 0, 0, 0.2), 0 12px 32px rgba(0, 0, 0, 0.08);
+    color: var(--nxf-text-primary);
+    font-family: inherit;
+}
+
+/* Поле ввода в модалке */
+.nxf-modal .ds-input {
+    border-radius: var(--nxf-radius-input);
+    background: var(--nxf-bg-input);
+    border: 1px solid var(--nxf-border);
+    padding: 0 20px 0 16px;
+    height: 48px;
+    font-size: 14px;
+    color: var(--nxf-text-primary);
+    caret-color: var(--nxf-accent);
+    box-sizing: border-box;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    transition: border-color 0.2s, background-color 0.2s;
+    margin-bottom: 16px;
+}
+
+.nxf-modal .ds-input:focus-within {
+    border-color: var(--nxf-accent);
+    background: var(--nxf-bg-hover);
+}
+
+.nxf-modal .ds-input__input {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: inherit;
+    font: inherit;
+    width: 100%;
+    padding: 0;
+}
+
+.nxf-modal .ds-input__input::placeholder {
+    color: var(--nxf-text-secondary);
+}
+
+.nxf-modal .nxf-btn-cancel {
+    padding: 6px 12px;
+    border: none;
+    background: transparent;
+    color: var(--nxf-text-secondary);
+    cursor: pointer;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+.nxf-modal .nxf-btn-cancel:hover {
+    background: var(--nxf-icon-hover);
+}
+
+.nxf-modal .nxf-btn-create {
+    padding: 6px 12px;
+    border: none;
+    background: var(--nxf-accent);
+    color: #fff;
+    cursor: pointer;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+.nxf-modal .nxf-btn-create:hover {
+    background: var(--nxf-accent-hover);
+}
+
+/* Разделитель */
+.nxf-pinned-divider {
+    height: 8px;
+}
+
+/* Список корневых чатов */
+.nxf-pinned-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+}
+
+/* ========== ЯВНЫЕ ЦВЕТА ТЕКСТА ========== */
+.nxf-folder-title,
+.nxf-folder-name,
+.nxf-chat-item,
+.nxf-chat-name {
+    color: var(--nxf-text-primary);
+}
+
+.nxf-chat-item,
+.nxf-chat-item:visited,
+.nxf-chat-item:active,
+.nxf-chat-item:focus {
+    color: var(--nxf-text-primary);
+    text-decoration: none;
+}
+
+.nxf-chat-item.active {
+    color: var(--nxf-text-primary);
+    background: var(--nxf-bg-active);
+}
+
+.nxf-folder-chevron,
+.nxf-header-chevron {
+    color: var(--nxf-text-secondary);
+}
+
+/* Кнопка сброса RIP */
+/* Кнопка сброса RIP (3D, слева) */
+/* Кнопка сброса RIP (3D, изометрия, правее) */
+/* Кнопка сброса RIP (3D изометрия, слева + 15px правее) */
+.nxf-reset-key {
+  position: fixed;
+  bottom: 340px;   /* было 20px, подняли на ~320px */
+  left: 535px;     /* было 35px, сдвинули правее на 500px */
+  width: 130px;
+  height: 110px;
+  z-index: 99999;
+  cursor: pointer;
+  filter: drop-shadow(0 10px 14px rgba(0,0,0,0.7));
+  transition: transform 0.08s ease, filter 0.08s ease;
+  opacity: 0.75;
+}
+.nxf-reset-key:hover {
+  opacity: 0.95;
+  filter: drop-shadow(0 14px 18px rgba(0,0,0,0.8));
+}
+.nxf-reset-key:active {
+  transform: translateY(5px);
+  filter: drop-shadow(0 3px 5px rgba(0,0,0,0.4));
+}

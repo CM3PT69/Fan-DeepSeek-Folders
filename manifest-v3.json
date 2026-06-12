@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "Nexus Folders for DeepSeek Chat (Unofficial)",
+  "version": "1.0.0",
+  "description": "Unofficial browser extension for organizing DeepSeek Chat conversations into folders. This project is not affiliated with or endorsed by DeepSeek. Неофициальное расширение, не связанное с DeepSeek.",
+  "icons": {
+    "48": "icons/icon-48.png",
+    "96": "icons/icon-96.png"
+  },
+  "permissions": ["storage"],
+  "host_permissions": ["*://chat.deepseek.com/*"],
+  "content_scripts": [
+    {
+      "matches": ["*://chat.deepseek.com/*"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_end"
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "48": "icons/icon-48.png",
+      "96": "icons/icon-96.png"
+    }
+  }
+}
